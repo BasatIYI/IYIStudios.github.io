@@ -1,20 +1,19 @@
 # IYI Studios Website — State
 
 ## Şu an
-Active. Clean worktree, `main...origin/main`. Deploy on push to `main` (GitHub Pages).
+Active. Clean worktree, `main...origin/main`. Pushed; GitHub Pages deploys on push to `main`.
 
 ## Son yapılan
-Gökbörü screenshots; press/creators sync; 5 screenshots; live demo/playtest; marketing facts/hero/routes.
+AI onboarding files added and pushed (rebased over `app-ads.txt`). Earlier: Gökbörü screenshots, press/creators sync.
 
 ## Sıradaki 3 adım
-1. Close open placeholders listed in `PLACEHOLDERS.md`.
-2. Finalize store row and Cloudflare config (auth deferred).
-3. Keep site marketing facts in sync with Gökbörü.
+1. Confirm the Pages deploy completed for `f2c5d28`.
+2. Close open placeholders listed in `PLACEHOLDERS.md`.
+3. Finalize store row and Cloudflare config.
 
 ## Açık sorunlar
 - Placeholders remain (store row, some media).
-- Cloudflare/DNS config pending (auth).
-- Deploy requires auth; deferred.
+- Cloudflare/DNS config pending.
 
 ## Kararlar
 - Inner nested repo is canonical; outer folder and Backup are archive.
