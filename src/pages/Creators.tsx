@@ -19,7 +19,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
         { label: "Çıkış Tarihi", value: `${dateTr} — Tam Sürüm (Erken Erişim Değil)` },
         {
           label: "Demo Durumu",
-          value: IS_DEMO_LIVE ? GOKBORU.demoStatusTr : "Ücretsiz Prolog Demosu yakında",
+          value: IS_DEMO_LIVE ? GOKBORU.demoStatusTr : "Ücretsiz Demo 2.0 (Prolog + Bölüm 1) yakında",
         },
         { label: "Fiyat", value: priceTr },
         {
@@ -35,7 +35,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
         { label: "Release Date", value: `${date} — Full Release (Not Early Access)` },
         {
           label: "Demo Status",
-          value: IS_DEMO_LIVE ? GOKBORU.demoStatusEn : "Free Prologue Demo coming soon",
+          value: IS_DEMO_LIVE ? GOKBORU.demoStatusEn : "Free Demo 2.0 (Prologue + Chapter 1) coming soon",
         },
         { label: "Price", value: price },
         {
@@ -82,7 +82,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
               rel="noopener"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
             >
-              {isTr ? "Ücretsiz Prolog Demosunu Steam'de Oyna" : "Play Free Prologue Demo on Steam"}
+              {isTr ? "Ücretsiz Demo 2.0'yi Steam'de Oyna" : "Play Free Demo 2.0 on Steam"}
             </a>
           </div>
         )}

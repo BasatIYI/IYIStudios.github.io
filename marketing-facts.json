@@ -1,8 +1,8 @@
 {
   "demo": {
     "live": true,
-    "statusTextEn": "Free Prologue Demo is Live on Steam",
-    "statusTextTr": "Ücretsiz Prolog Demosu Steam'de Yayında",
+    "statusTextEn": "Free Demo 2.0 (Prologue + Chapter 1) is Live on Steam",
+    "statusTextTr": "Ücretsiz Demo 2.0 (Prolog + Bölüm 1) Steam'de Yayında",
     "storeUrl": "https://store.steampowered.com/app/5534770/Gokboru_Demo/"
   },
   "launch": {

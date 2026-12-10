@@ -111,8 +111,8 @@ export const ANNOUNCEMENT_CONFIG: Record<
     tr: { text: "Gökbörü Steam'e Geliyor — ", action: "İstek Listesine Ekle", campaign: "announcement_bar_tr" },
   },
   DEMO_LIVE: {
-    en: { text: "Free demo out now on Steam — ", action: "Play Free Demo", campaign: "demo_bar" },
-    tr: { text: "Ücretsiz Prolog Demosu Yayında — ", action: "Ücretsiz Demoyu Oyna", campaign: "demo_bar_tr" },
+    en: { text: `${GOKBORU.demoStatusEn} — `, action: "Play Free Demo", campaign: "demo_bar" },
+    tr: { text: `${GOKBORU.demoStatusTr} — `, action: "Ücretsiz Demoyu Oyna", campaign: "demo_bar_tr" },
   },
   NEXT_FEST: {
     en: { text: "Play Gökbörü at Steam Next Fest — ", action: "Play Free Demo", campaign: "next_fest" },
