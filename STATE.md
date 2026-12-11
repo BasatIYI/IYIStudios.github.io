@@ -4,12 +4,12 @@
 Active. Clean worktree, `main...origin/main`. Pushed; GitHub Pages deploys on push to `main`.
 
 ## Son yapılan
-AI onboarding files added and pushed (rebased over `app-ads.txt`). Earlier: Gökbörü screenshots, press/creators sync.
+Site copy updated to Demo 2.0 (Prologue + Chapter 1) from `marketing-facts.json`; deployed and verified live (`4e55a2b`). The `f2c5d28` deploy failure was a transient Pages artifact error; later deploys pass.
 
 ## Sıradaki 3 adım
-1. Confirm the Pages deploy completed for `f2c5d28`.
-2. Close open placeholders listed in `PLACEHOLDERS.md`.
-3. Finalize store row and Cloudflare config.
+1. Close open placeholders listed in `PLACEHOLDERS.md`.
+2. Finalize store row and Cloudflare config.
+3. Decide whether the old devlog post ("upcoming free Prologue demo") needs a note.
 
 ## Açık sorunlar
 - Placeholders remain (store row, some media).
@@ -20,4 +20,4 @@ AI onboarding files added and pushed (rebased over `app-ads.txt`). Earlier: Gök
 - No deploy or push without approval.
 
 ## Son güncelleme
-2026-12-10 · OpenCode · DeepSeek V4.1 Flash
+2026-12-11 · Claude Code · Sonnet 5.5
