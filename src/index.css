@@ -3,13 +3,57 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    color-scheme: dark;
+    /* Sticky nav (+ announcement bar) should never cover an in-page anchor target. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-iyiblack font-sans text-white antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Balanced headings and no one-word last lines: cleaner hero and card typography. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-purple-500/40 text-white;
   }
 
   /* Visible keyboard focus everywhere; mouse clicks stay clean. */
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-blue-400;
+  }
+}
+
+/* Respect the OS "reduce motion" setting: no parallax-like scaling, glow pulses or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Inline text links get a comfortable 44px-tall hit area without changing their look. */
+@layer components {
+  .tap-target {
+    @apply inline-flex min-h-[44px] items-center;
   }
 }
 

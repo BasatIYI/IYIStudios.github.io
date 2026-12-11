@@ -5,6 +5,7 @@ import { gokboruCopy, gokboruCopyTr } from "../data/gokboru";
 import { socialLinks } from "../data/social";
 import { PAGE_META, SITE_URL, absoluteUrl, usePageMeta } from "../seo";
 import WishlistButton from "../components/WishlistButton";
+import LoopVideo from "../components/LoopVideo";
 import TrailerFacade from "../components/TrailerFacade";
 import Gallery from "../components/Gallery";
 import SteamWidget from "../components/SteamWidget";
@@ -81,7 +82,7 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(isTr) }} />
 
       {/* Header: key art, logo, wishlist */}
-      <section className="relative flex min-h-[70vh] md:min-h-[max(78vh,46vw)] items-end justify-center overflow-hidden">
+      <section className="relative flex min-h-[70svh] md:min-h-[max(78svh,46vw)] items-end justify-center overflow-hidden">
         <img
           {...responsive(GOKBORU_MEDIA.keyArt, "100vw")}
           alt=""
@@ -117,7 +118,7 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
                 href={demoHref}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-base font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/60 hover:bg-white/20 hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-base font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/60 hover:bg-white/20 motion-safe:hover:scale-105"
               >
                 {isTr ? "Ücretsiz Demoyu Oyna" : "Play Free Demo"}
               </a>
@@ -136,7 +137,7 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
             <span aria-hidden="true" className="text-gray-600">•</span>
             <a
               href="#trailer"
-              className="inline-flex items-center gap-1.5 font-bold text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
             >
               {isTr ? "Fragmanı İzle" : "Watch Trailer"}
             </a>
@@ -162,15 +163,11 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
                 <div className="bg-black aspect-video w-full rounded-t-xl" aria-hidden="true" />
               ) : "video" in f && f.video ? (
                 <div className="relative aspect-video w-full overflow-hidden bg-black/60">
-                  <video
+                  <LoopVideo
                     src={f.video}
                     poster={"poster" in f ? f.poster : undefined}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
+                    label={f.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    aria-label={f.title}
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent" />
                 </div>
@@ -179,6 +176,8 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
                   <img
                     src={f.poster}
                     alt={f.title}
+                    width={1920}
+                    height={1080}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

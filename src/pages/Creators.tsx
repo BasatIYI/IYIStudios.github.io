@@ -80,7 +80,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
               href={demoHref}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform motion-safe:hover:scale-105"
             >
               {isTr ? "Ücretsiz Demo 2.0'yi Steam'de Oyna" : "Play Free Demo 2.0 on Steam"}
             </a>
@@ -131,7 +131,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
         <div className="grid gap-6 sm:grid-cols-3">
           <div className="flex flex-col justify-between rounded-xl border border-gray-800 bg-gray-900 p-5">
             <div className="mb-4 flex aspect-video items-center justify-center rounded-lg bg-black/60 p-4">
-              <img {...responsive(GOKBORU_MEDIA.logo, "240px")} alt="Gökbörü şeffaf logo" className="max-h-full w-auto object-contain" />
+              <img {...responsive(GOKBORU_MEDIA.logo, "240px")} alt="Gökbörü şeffaf logo" width={1280} height={487} loading="lazy" className="max-h-full w-auto object-contain" />
             </div>
             <div>
               <h3 className="font-bold text-white">{isTr ? "Şeffaf Logo (PNG)" : "Transparent Logo (PNG)"}</h3>
@@ -147,7 +147,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
 
           <div className="flex flex-col justify-between rounded-xl border border-gray-800 bg-gray-900 p-5">
             <div className="mb-4 aspect-video overflow-hidden rounded-lg bg-black/60">
-              <img {...responsive(GOKBORU_MEDIA.keyArt, "320px")} alt="Gökbörü Thumbnail Key Art" className="h-full w-full object-cover" />
+              <img {...responsive(GOKBORU_MEDIA.keyArt, "320px")} alt="Gökbörü Thumbnail Key Art" width={1920} height={1080} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div>
               <h3 className="font-bold text-white">{isTr ? "Thumbnail Ana Görseli" : "Thumbnail Key Art"}</h3>
@@ -163,7 +163,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
 
           <div className="flex flex-col justify-between rounded-xl border border-gray-800 bg-gray-900 p-5">
             <div className="mb-4 aspect-video overflow-hidden rounded-lg bg-black/60">
-              <img {...responsive(GOKBORU_MEDIA.capsule, "320px")} alt="Gökbörü Kapak Kapsülü" className="h-full w-full object-cover" />
+              <img {...responsive(GOKBORU_MEDIA.capsule, "320px")} alt="Gökbörü Kapak Kapsülü" width={1232} height={706} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div>
               <h3 className="font-bold text-white">{isTr ? "Tüm Paket (Press Kit ZIP)" : "Full Pack (Press Kit ZIP)"}</h3>
@@ -213,6 +213,8 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
                 <img
                   {...responsive(src, "220px")}
                   alt={`Gökbörü screenshot ${i + 1}`}
+                  width={1920}
+                  height={1080}
                   loading="lazy"
                   className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />

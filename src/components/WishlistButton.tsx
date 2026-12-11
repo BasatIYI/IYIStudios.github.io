@@ -40,7 +40,7 @@ export default function WishlistButton({
       href={href}
       target="_blank"
       rel="noopener"
-      className={`${base} bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:shadow-[0_0_35px_rgba(79,70,229,0.6)] hover:scale-105`}
+      className={`${base} bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:shadow-[0_0_35px_rgba(79,70,229,0.6)] motion-safe:hover:scale-105`}
     >
       <SteamIcon className="w-5 h-5" />
       {label}

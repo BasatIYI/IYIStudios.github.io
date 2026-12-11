@@ -8,7 +8,17 @@ export default {
         iyigray: "#1a1a1a",
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: [
+          "Inter",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
       },
       keyframes: {
         "wave-glow": {

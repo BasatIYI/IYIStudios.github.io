@@ -9,7 +9,7 @@ import { responsive } from "../images";
 
 function ProductCard({
   product,
-  hoverClass = "hover:animate-wave-glow",
+  hoverClass = "motion-safe:hover:animate-wave-glow",
   isTr = false,
 }: {
   product: Product;
@@ -67,7 +67,7 @@ function ProductCard({
           {(product.googlePlayUrl || product.appStoreUrl) && (
             <div className="grid grid-cols-2 items-center gap-2">
               {product.googlePlayUrl && (
-                <a href={product.googlePlayUrl} target="_blank" rel="noopener noreferrer" className="block">
+                <a href={product.googlePlayUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center justify-center">
                   <img
                     src="/media/badges/google-play-badge.svg"
                     alt={`Get ${product.name} on Google Play`}
@@ -79,7 +79,7 @@ function ProductCard({
                 </a>
               )}
               {product.appStoreUrl && (
-                <a href={product.appStoreUrl} target="_blank" rel="noopener noreferrer" className="block">
+                <a href={product.appStoreUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center justify-center">
                   <img
                     src="/media/badges/app-store-badge.svg"
                     alt={`Download ${product.name} on the App Store`}
@@ -97,7 +97,7 @@ function ProductCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${isGame ? (isTr ? "Oyna" : "Play") : isTr ? "Yükle" : "Install"} ${product.name}`}
-            className={`w-full py-2 text-white text-[11px] font-black rounded-md transition-all text-center uppercase tracking-widest shadow-lg active:scale-95 ${
+            className={`flex min-h-[44px] w-full items-center justify-center py-2 text-white text-xs font-black rounded-md transition-all text-center uppercase tracking-widest shadow-lg active:scale-95 ${
               isGame
                 ? "bg-blue-600 hover:bg-blue-500 shadow-blue-900/20"
                 : "bg-emerald-700 hover:bg-emerald-600 shadow-emerald-900/20"
@@ -153,7 +153,7 @@ function GokboruFeature({ isTr = false }: { isTr?: boolean }) {
   const gokboruPath = isTr ? "/tr/gokboru" : "/gokboru";
 
   return (
-    <article className="group mx-auto flex max-w-7xl flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl transition duration-300 hover:animate-wave-glow-purple md:flex-row">
+    <article className="group mx-auto flex max-w-7xl flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl transition duration-300 motion-safe:hover:animate-wave-glow-purple md:flex-row">
       <Link to={gokboruPath} className="block md:w-3/5" tabIndex={-1} aria-hidden="true">
         <img
           {...responsive(GOKBORU_MEDIA.capsule, "(min-width: 768px) 60vw, 100vw")}
@@ -185,7 +185,7 @@ function GokboruFeature({ isTr = false }: { isTr?: boolean }) {
           />
           <Link
             to={gokboruPath}
-            className="text-sm font-bold tracking-wide text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white"
+            className="inline-flex min-h-[44px] items-center text-sm font-bold tracking-wide text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white"
           >
             {isTr ? "Daha fazla bilgi al" : "Learn more"}
             <span className="sr-only"> about Gökbörü</span>
@@ -244,7 +244,7 @@ export default function GamesApps({ products, lang = "en" }: { products: Product
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 justify-items-center justify-center max-w-7xl mx-auto">
           {apps.map((p) => (
             <div key={p.id} className="w-full max-w-[500px]">
-              <ProductCard product={p} hoverClass="hover:animate-wave-glow-green" isTr={isTr} />
+              <ProductCard product={p} hoverClass="motion-safe:hover:animate-wave-glow-green" isTr={isTr} />
             </div>
           ))}
         </div>

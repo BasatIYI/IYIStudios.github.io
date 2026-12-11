@@ -63,7 +63,7 @@ function WatchTrailerButton({ isTr = false }: { isTr?: boolean }) {
     return (
       <Link
         to={isTr ? "/tr/gokboru" : "/gokboru"}
-        className="inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
+        className="inline-flex min-h-[44px] items-center gap-2 px-3 py-2 text-sm font-bold text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
       >
         {isTr ? "Gökbörü'yü Keşfet" : "Explore Gökbörü"}
       </Link>
@@ -75,7 +75,7 @@ function WatchTrailerButton({ isTr = false }: { isTr?: boolean }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
+        className="inline-flex min-h-[44px] items-center gap-2 px-3 py-2 text-sm font-bold text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
       >
         <svg className="h-4 w-4 text-purple-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
@@ -194,7 +194,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
 
       {/* Gökbörü hero */}
       <section
-        className="relative flex min-h-[75vh] md:min-h-[max(84vh,48vw)] items-end justify-center overflow-hidden"
+        className="relative flex min-h-[75svh] md:min-h-[max(84svh,48vw)] items-end justify-center overflow-hidden"
         onMouseMove={handleMouseMove}
       >
         <div ref={parallaxRef} className="absolute inset-0 z-0 transition-transform duration-100 ease-out">
@@ -207,7 +207,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
             className="h-full w-full object-cover object-top opacity-80"
           />
         </div>
-        <div className="absolute inset-0 z-0 bg-gradient-to-t from-iyiblack via-iyiblack/45 to-transparent" />
+        <div className="absolute inset-0 z-0 bg-gradient-to-t from-iyiblack via-iyiblack/55 to-iyiblack/10" />
 
         <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-36 text-center md:pb-16 md:pt-52">
           <span className="mb-4 inline-block rounded-full border border-purple-400/30 bg-purple-900/90 px-3.5 py-1 text-xs font-bold tracking-widest text-purple-100 shadow-lg uppercase">
@@ -237,7 +237,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
                 href={demoHref}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-base font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/60 hover:bg-white/20 hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-base font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/60 hover:bg-white/20 motion-safe:hover:scale-105"
               >
                 {isTr ? "Ücretsiz Demoyu Oyna" : "Play Free Demo"}
               </a>
@@ -318,7 +318,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
 
       <StoreRow />
 
-      <section className="py-20 bg-gray-900 border-t border-gray-800">
+      <section className="border-t border-white/10 bg-gradient-to-b from-gray-900 to-iyiblack py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
@@ -329,7 +329,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
                   width={1232}
                   height={706}
                   loading="lazy"
-                  className="rounded-lg shadow-2xl w-full max-w-md mx-auto transform hover:scale-105 hover:animate-wave-glow-purple transition duration-500"
+                  className="rounded-lg shadow-2xl w-full max-w-md mx-auto transform motion-safe:hover:scale-105 motion-safe:hover:animate-wave-glow-purple transition duration-500"
                 />
               </Link>
             </div>
@@ -359,7 +359,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
                 <BossRevealButton isTr={isTr} />
                 <Link
                   to={isTr ? "/tr/gokboru" : "/gokboru"}
-                  className="px-6 py-3 text-sm font-bold tracking-wide text-gray-200 hover:text-white underline decoration-gray-500 underline-offset-4 hover:decoration-white"
+                  className="inline-flex min-h-[44px] items-center px-6 py-3 text-sm font-bold tracking-wide text-gray-200 hover:text-white underline decoration-gray-500 underline-offset-4 hover:decoration-white"
                 >
                   {isTr ? "Daha fazla bilgi al" : "Learn more"}
                   <span className="sr-only"> about Gökbörü</span>
@@ -370,7 +370,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
         </div>
       </section>
 
-      <section id="about" aria-labelledby="about-title" className="scroll-mt-24 py-20">
+      <section id="about" aria-labelledby="about-title" className="scroll-mt-24 py-16 md:py-24">
         <div className="container mx-auto max-w-4xl px-4">
           <h2 id="about-title" className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">
             {isTr ? "IYI Studios Hakkında" : "About IYI Studios"}
@@ -399,7 +399,7 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
         </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 border-t border-gray-800 bg-gray-900 py-20">
+      <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 border-t border-white/10 bg-gradient-to-b from-iyiblack to-gray-900 py-16 md:py-24">
         <div className="container mx-auto max-w-4xl px-4">
           <h2 id="contact-title" className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">
             {isTr ? "Basın & İletişim" : "Press & Contact"}

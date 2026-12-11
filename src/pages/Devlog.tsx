@@ -36,6 +36,8 @@ export default function Devlog({ lang = "en" }: { lang?: "en" | "tr" }) {
                 <img
                   {...responsive(post.coverImage, "(min-width: 896px) 896px, 100vw")}
                   alt={isTr ? post.title.tr : post.title.en}
+                  width={1920}
+                  height={1080}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />

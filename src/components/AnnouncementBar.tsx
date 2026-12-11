@@ -23,11 +23,11 @@ export default function AnnouncementBar() {
   const isTr = location.pathname.startsWith("/tr");
   const cfg = isTr ? ANNOUNCEMENT_CONFIG[ANNOUNCEMENT_MODE].tr : ANNOUNCEMENT_CONFIG[ANNOUNCEMENT_MODE].en;
   const href = IS_DEMO_LIVE ? demoLink(cfg.campaign) : steamLink(cfg.campaign);
-  const cta = "font-bold underline decoration-white/40 underline-offset-4 hover:decoration-white";
+  const cta = "inline-block py-1.5 font-bold underline decoration-white/40 underline-offset-4 hover:decoration-white";
 
   return (
     <div className="announcement-bar relative bg-gradient-to-r from-blue-700 to-purple-700 text-white">
-      <p className="container mx-auto px-12 py-2 text-center text-sm font-medium">
+      <p className="container mx-auto px-12 py-1 text-center text-sm font-medium">
         {cfg.text}
         {href ? (
           <a href={href} target="_blank" rel="noopener" className={cta}>
@@ -42,7 +42,7 @@ export default function AnnouncementBar() {
       <button
         type="button"
         onClick={dismiss}
-        className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+        className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded text-white/80 hover:bg-white/10 hover:text-white"
         aria-label="Dismiss announcement"
       >
         <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

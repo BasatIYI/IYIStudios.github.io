@@ -69,7 +69,7 @@ export default function Press({ lang = "en" }: { lang?: "en" | "tr" }) {
           <a
             href={GOKBORU.pressKitUrl}
             download
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 hover:from-blue-500 hover:to-purple-500"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform motion-safe:hover:scale-105 hover:from-blue-500 hover:to-purple-500"
           >
             ↓ {isTr ? "Basın Kitini İndir (ZIP)" : "Download Press Kit (ZIP)"}
           </a>
@@ -156,19 +156,19 @@ export default function Press({ lang = "en" }: { lang?: "en" | "tr" }) {
         <div className="grid gap-6 sm:grid-cols-3">
           <a href={GOKBORU_MEDIA.logo} download="gokboru-logo.png" className="rounded-xl border border-gray-800 bg-gray-900 p-4 hover:border-gray-600">
             <div className="mb-3 flex aspect-video items-center justify-center rounded bg-black/50 p-3">
-              <img {...responsive(GOKBORU_MEDIA.logo, "240px")} alt="Gökbörü logo" className="max-h-full w-auto object-contain" />
+              <img {...responsive(GOKBORU_MEDIA.logo, "240px")} alt="Gökbörü logo" width={1280} height={487} loading="lazy" className="max-h-full w-auto object-contain" />
             </div>
             <p className="text-sm font-bold text-white">Gökbörü Logo (PNG)</p>
           </a>
           <a href={GOKBORU_MEDIA.keyArt} download="gokboru-key-art.webp" className="rounded-xl border border-gray-800 bg-gray-900 p-4 hover:border-gray-600">
             <div className="mb-3 aspect-video overflow-hidden rounded bg-black/50">
-              <img {...responsive(GOKBORU_MEDIA.keyArt, "320px")} alt="Gökbörü key art" className="h-full w-full object-cover" />
+              <img {...responsive(GOKBORU_MEDIA.keyArt, "320px")} alt="Gökbörü key art" width={1920} height={1080} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <p className="text-sm font-bold text-white">Key Art (1920×1080)</p>
           </a>
           <a href={GOKBORU_MEDIA.capsule} download="gokboru-capsule.webp" className="rounded-xl border border-gray-800 bg-gray-900 p-4 hover:border-gray-600">
             <div className="mb-3 aspect-video overflow-hidden rounded bg-black/50">
-              <img {...responsive(GOKBORU_MEDIA.capsule, "320px")} alt="Gökbörü capsule" className="h-full w-full object-cover" />
+              <img {...responsive(GOKBORU_MEDIA.capsule, "320px")} alt="Gökbörü capsule" width={1232} height={706} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <p className="text-sm font-bold text-white">Steam Capsule (1232×706)</p>
           </a>

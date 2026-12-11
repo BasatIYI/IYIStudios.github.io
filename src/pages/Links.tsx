@@ -72,13 +72,15 @@ export default function Links({ lang = "en" }: { lang?: "en" | "tr" }) {
 
   return (
     <div className="container mx-auto flex max-w-lg flex-col items-center px-4 py-14 text-center">
-      <img
-        {...responsive(GOKBORU_MEDIA.logo, "280px")}
-        alt="Gökbörü"
-        width={1280}
-        height={487}
-        className="mb-4 h-auto w-60 max-w-full drop-shadow-lg"
-      />
+      <h1 className="mb-4 w-60 max-w-full">
+        <img
+          {...responsive(GOKBORU_MEDIA.logo, "280px")}
+          alt="Gökbörü"
+          width={1280}
+          height={487}
+          className="h-auto w-full drop-shadow-lg"
+        />
+      </h1>
       <p className="mb-2 text-sm font-medium text-gray-300">
         {isTr
           ? "Türk mitolojisinden doğan 3D aksiyon roguelite"
@@ -100,7 +102,7 @@ export default function Links({ lang = "en" }: { lang?: "en" | "tr" }) {
             href={steamHref}
             target="_blank"
             rel="noopener"
-            className="flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4 text-base font-bold text-white shadow-[0_0_25px_rgba(79,70,229,0.45)] transition-transform hover:scale-[1.02] hover:from-blue-500 hover:to-purple-500"
+            className="flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4 text-base font-bold text-white shadow-[0_0_25px_rgba(79,70,229,0.45)] transition-transform motion-safe:hover:scale-[1.02] hover:from-blue-500 hover:to-purple-500"
           >
             <SteamIcon className="h-5 w-5" />
             <span>{isTr ? "Steam'de İstek Listesine Ekle" : "Wishlist on Steam"}</span>
