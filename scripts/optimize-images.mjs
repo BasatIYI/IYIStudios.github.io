@@ -62,5 +62,15 @@ for (const file of walk(join(PUBLIC, "media"))) {
   after += statSync(largest).size;
 }
 
+// Small app icons (favicon, apple-touch-icon, manifest) from the 2048px favicon source.
+const iconSource = join(PUBLIC, "media", "branding", "favicon.png");
+for (const size of [32, 180, 192, 512]) {
+  const out = join(PUBLIC, config.outDir, "icons", `icon-${size}.png`);
+  if (!force && mtime(out) >= mtime(iconSource)) continue;
+  mkdirSync(dirname(out), { recursive: true });
+  await sharp(iconSource).resize(size, size).png({ compressionLevel: 9 }).toFile(out);
+  written++;
+}
+
 const mb = (n) => (n / 1024 / 1024).toFixed(1) + " MB";
 console.log(`images: ${written} written, ${skipped} up to date · sources ${mb(before)} → largest variants ${mb(after)}`);

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "predev": "npm run images",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-dist.mjs",
     "prebuild": "npm run images",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",

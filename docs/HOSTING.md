@@ -17,6 +17,24 @@ GitHub Pages ignores `_headers` and `_redirects`, so routing is solved with stat
 
 To add a page: add the route in `src/App.tsx`, its meta in `PAGE_META` and an entry in `PRERENDER_ROUTES` (`src/seo.ts`).
 
+## Crawlers, SEO and AI discovery
+
+Generated at build time by `scripts/prerender.mjs` (`scripts/site-files.mjs` holds the text): `sitemap.xml` (hreflang alternates, `lastmod` = deployed commit date), `robots.txt`, `llms.txt` (facts from `marketing-facts.json`), `site.webmanifest`. Every route is prerendered with title, description, canonical, hreflang, Open Graph and Twitter tags and a preload of the LCP image. `scripts/check-dist.mjs` runs at the end of `npm run build` and fails the build on missing head tags, broken internal links or sitemap entries that do not resolve.
+
+- `/tr`, `/tr/gokboru`, … : Pages 301-redirects `/tr` to `/tr/` (it is served from `tr/index.html`), so canonical, hreflang and sitemap use `/tr/`.
+- All search and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended) are allowed. To opt out of model training only, move the training bots in `scripts/site-files.mjs` to a `Disallow: /` group.
+- When editing `marketing-facts.json`, rebuild: `llms.txt` and the prerendered pages read it.
+
+## Cloudflare / DNS checklist (nothing here is done yet; no account changes were made)
+
+- [ ] DNS: `www` CNAME → `basatiyi.github.io` (proxied or DNS-only); apex `iyistudios.com` redirects to `https://www.iyistudios.com/` (currently a 301 from GitHub Pages).
+- [ ] SSL/TLS mode Full (strict); *Always Use HTTPS* on; HSTS only after the header rule below.
+- [ ] **AI crawlers:** in Security → Bots, turn *Block AI bots* / *AI Labyrinth* / managed `robots.txt` off for this zone, otherwise Cloudflare blocks or rewrites the AI-bot access this repo's `robots.txt` allows. Check *Verified bots* are not challenged.
+- [ ] Do not add a WAF challenge on `/robots.txt`, `/sitemap.xml`, `/llms.txt`.
+- [ ] Cache Rules and response headers from the sections below.
+- [ ] Optional: `security.txt` at `/.well-known/security.txt` once a security contact address is chosen.
+- [ ] After DNS or proxy changes: submit `https://www.iyistudios.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and re-run the checks (`curl -I` for `/tr`, `/robots.txt`, `/llms.txt`).
+
 ## Cloudflare settings (to do in the Cloudflare dashboard)
 
 GitHub Pages sends `Cache-Control: max-age=600` for everything and no security headers.
