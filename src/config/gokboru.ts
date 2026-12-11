@@ -25,6 +25,24 @@ export const GOKBORU = {
   utm: { source: "iyistudios", medium: "web" },
 };
 
+/**
+ * Steam store languages that are live today (11). hu, ja, ko and zh-cn are NOT live:
+ * never list them here until the Steam page ships them.
+ */
+export const STEAM_LANGUAGES = [
+  { code: "en", en: "English", tr: "İngilizce" },
+  { code: "fr", en: "French", tr: "Fransızca" },
+  { code: "it", en: "Italian", tr: "İtalyanca" },
+  { code: "de", en: "German", tr: "Almanca" },
+  { code: "es", en: "Spanish", tr: "İspanyolca" },
+  { code: "ru", en: "Russian", tr: "Rusça" },
+  { code: "tr", en: "Turkish", tr: "Türkçe" },
+  { code: "ar", en: "Arabic", tr: "Arapça" },
+  { code: "az", en: "Azerbaijani", tr: "Azerbaycan Türkçesi" },
+  { code: "kk", en: "Kazakh", tr: "Kazakça" },
+  { code: "uz", en: "Uzbek", tr: "Özbekçe" },
+] as const;
+
 export type SteamCampaign =
   | "hero"
   | "hero_tr"

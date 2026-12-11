@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import marketingFacts from "../marketing-facts.json";
 import { GOKBORU_MEDIA } from "./config/gokboru";
 
 export const SITE_URL = "https://www.iyistudios.com";
@@ -16,6 +17,11 @@ export interface PageMeta {
 
 const DEFAULT_IMAGE = GOKBORU_MEDIA.ogImage;
 
+// Release window and demo status come from marketing-facts.json so copy never drifts.
+const RELEASE_EN = marketingFacts.launch.date;
+const RELEASE_TR = marketingFacts.launch.dateTr;
+const DEMO_LIVE = Boolean(marketingFacts.demo.live);
+
 const pair = (enPath: string, trPath: string) => [
   { lang: "en", path: enPath },
   { lang: "tr", path: trPath },
@@ -25,27 +31,36 @@ const pair = (enPath: string, trPath: string) => [
 export const PAGE_META = {
   home: {
     path: "/",
-    title: "IYI Studios — Gökbörü | Wishlist now on Steam",
-    description:
-      "IYI Studios is an indie game studio. Wishlist Gökbörü, our 3D territory-capture action roguelite rooted in Turkic mythology, and discover Galaxy Go, Color Sticks and more.",
+    title: DEMO_LIVE
+      ? "IYI Studios | Indie Games — Gökbörü Free Demo on Steam"
+      : "IYI Studios | Indie Games — Wishlist Gökbörü on Steam",
+    description: `IYI Studios is an indie game studio. Gökbörü is our 3D territory-capture action roguelite rooted in Turkic mythology: ${
+      DEMO_LIVE ? "play the free Demo 2.0 on Steam" : "wishlist it on Steam"
+    }, full release ${RELEASE_EN}. Also Galaxy Go, Color Sticks and more.`,
     image: DEFAULT_IMAGE,
     lang: "en",
     alternates: pair("/", "/tr"),
   },
   homeTr: {
     path: "/tr",
-    title: "IYI Studios — Gökbörü | Steam'de İstek Listesine Ekle",
-    description:
-      "IYI Studios bağımsız oyun stüdyosudur. Türk mitolojisinden doğan 3D taktiksel alan kapma ve roguelite oyunu Gökbörü'yü Steam'de istek listene ekle.",
+    title: DEMO_LIVE
+      ? "IYI Studios | Bağımsız Oyun Stüdyosu — Gökbörü Ücretsiz Demo"
+      : "IYI Studios | Bağımsız Oyun Stüdyosu — Gökbörü Steam'de",
+    description: `IYI Studios bağımsız bir oyun stüdyosudur. Gökbörü, Türk mitolojisinden doğan 3D alan kapma aksiyon roguelite oyunumuz: ${
+      DEMO_LIVE ? "ücretsiz Demo 2.0'yi Steam'de oyna" : "Steam'de istek listene ekle"
+    }, tam sürüm ${RELEASE_TR}. Galaxy Go, Color Sticks ve diğer oyunlarımız da burada.`,
     image: DEFAULT_IMAGE,
     lang: "tr",
     alternates: pair("/", "/tr"),
   },
   gokboru: {
     path: "/gokboru",
-    title: "Gökbörü — Wishlist on Steam | IYI Studios",
-    description:
-      "Draw a line, close the loop, crush every demon caught inside. A 3D arcade action roguelite born from Turkic mythology. Wishlist Gökbörü on Steam.",
+    title: DEMO_LIVE
+      ? "Gökbörü — Free Demo on Steam | 3D Action Roguelite"
+      : "Gökbörü — Wishlist on Steam | 3D Action Roguelite",
+    description: `Gökbörü is a 3D arcade action roguelite rooted in Turkic mythology: draw a line, close the loop, purge every demon inside. ${
+      DEMO_LIVE ? "Free Demo 2.0 (Prologue + Chapter 1) is live on Steam" : "Wishlist it on Steam"
+    }; full release ${RELEASE_EN}.`,
     image: GOKBORU_MEDIA.ogImage,
     video: GOKBORU_MEDIA.heroLoop,
     lang: "en",
@@ -53,9 +68,12 @@ export const PAGE_META = {
   },
   gokboruTr: {
     path: "/tr/gokboru",
-    title: "Gökbörü — Steam'de İstek Listesine Ekle | IYI Studios",
-    description:
-      "Çizgi çek, alanı kapat, içinde kalan iblisleri yok et. Türk mitolojisinden doğan 3D arcade aksiyon roguelite oyunu Gökbörü'yü Steam'de istek listene ekle.",
+    title: DEMO_LIVE
+      ? "Gökbörü — Steam'de Ücretsiz Demo | 3D Aksiyon Roguelite"
+      : "Gökbörü — Steam'de İstek Listesine Ekle | 3D Aksiyon Roguelite",
+    description: `Gökbörü, Türk mitolojisinden doğan 3D arcade aksiyon roguelite oyunu: çizgi çek, alanı kapat, içindeki iblisleri yok et. ${
+      DEMO_LIVE ? "Ücretsiz Demo 2.0 (Prolog + Bölüm 1) Steam'de yayında" : "Steam'de istek listene ekle"
+    }; tam sürüm ${RELEASE_TR}.`,
     image: GOKBORU_MEDIA.ogImage,
     video: GOKBORU_MEDIA.heroLoop,
     lang: "tr",
@@ -63,18 +81,18 @@ export const PAGE_META = {
   },
   games: {
     path: "/games",
-    title: "Games & Apps | IYI Studios",
+    title: "Games & Apps by IYI Studios — Gökbörü, Galaxy Go, Color Sticks",
     description:
-      "Gökbörü for PC, mobile games Galaxy Go, Color Sticks, Rolldrop and Tetrigun, and the WIMC and WIMB apps from IYI Studios.",
+      "All IYI Studios games and apps: Gökbörü for PC on Steam, mobile games Galaxy Go, Color Sticks, Rolldrop and Tetrigun, and the WIMC and WIMB apps.",
     image: DEFAULT_IMAGE,
     lang: "en",
     alternates: pair("/games", "/tr/games"),
   },
   gamesTr: {
     path: "/tr/games",
-    title: "Oyunlar & Uygulamalar | IYI Studios",
+    title: "IYI Studios Oyunlar & Uygulamalar — Gökbörü, Galaxy Go, Color Sticks",
     description:
-      "PC için Gökbörü, mobil oyunlar Galaxy Go, Color Sticks, Rolldrop, Tetrigun ve WIMC/WIMB uygulamaları.",
+      "IYI Studios'un tüm oyun ve uygulamaları: Steam'de PC için Gökbörü, mobil oyunlar Galaxy Go, Color Sticks, Rolldrop ve Tetrigun, ayrıca WIMC ve WIMB uygulamaları.",
     image: DEFAULT_IMAGE,
     lang: "tr",
     alternates: pair("/games", "/tr/games"),
@@ -83,7 +101,7 @@ export const PAGE_META = {
     path: "/links",
     title: "Gökbörü & IYI Studios — Official Links",
     description:
-      "Wishlist Gökbörü on Steam, join Discord, watch the trailer, or access Press Kit and Creators Kit.",
+      "Official Gökbörü links: play the free demo or wishlist on Steam, join Discord, watch the trailer, and open the Press Kit and Creators Kit.",
     image: DEFAULT_IMAGE,
     lang: "en",
     alternates: pair("/links", "/tr/links"),
@@ -92,7 +110,7 @@ export const PAGE_META = {
     path: "/tr/links",
     title: "Gökbörü & IYI Studios — Resmî Bağlantılar",
     description:
-      "Gökbörü'yü Steam'de istek listene ekle, Discord topluluğuna katıl, fragmanı izle veya Basın Kiti ve İçerik Üreticisi Paketine ulaş.",
+      "Gökbörü resmî bağlantıları: ücretsiz demoyu oyna veya Steam'de istek listene ekle, Discord'a katıl, fragmanı izle, Basın Kiti ve İçerik Üreticisi Paketine ulaş.",
     image: DEFAULT_IMAGE,
     lang: "tr",
     alternates: pair("/links", "/tr/links"),
@@ -118,8 +136,7 @@ export const PAGE_META = {
   press: {
     path: "/press",
     title: "Gökbörü Press Kit & Fact Sheet | IYI Studios",
-    description:
-      "Official press kit, fact sheet, trailers, screenshots, AI disclosure, and contact info for Gökbörü by IYI Studios.",
+    description: `Official Gökbörü press kit by IYI Studios: fact sheet, trailers, screenshots, AI disclosure and contact. 3D action roguelite, PC (Steam), full release ${RELEASE_EN}.`,
     image: DEFAULT_IMAGE,
     lang: "en",
     alternates: pair("/press", "/tr/press"),
@@ -127,8 +144,7 @@ export const PAGE_META = {
   pressTr: {
     path: "/tr/press",
     title: "Gökbörü Basın Kiti & Bilgi Föyü | IYI Studios",
-    description:
-      "IYI Studios tarafından geliştirilen Gökbörü için resmî basın kiti, bilgi föyü, ekran görüntüleri, yapay zekâ beyanı ve iletişim bilgileri.",
+    description: `IYI Studios'un Gökbörü için resmî basın kiti: bilgi föyü, fragmanlar, ekran görüntüleri, yapay zekâ beyanı ve iletişim. 3D aksiyon roguelite, PC (Steam), tam sürüm ${RELEASE_TR}.`,
     image: DEFAULT_IMAGE,
     lang: "tr",
     alternates: pair("/press", "/tr/press"),
@@ -136,7 +152,8 @@ export const PAGE_META = {
   devlog: {
     path: "/devlog",
     title: "Gökbörü Development Log | IYI Studios",
-    description: "Development updates, mechanic deep-dives, and studio notes for Gökbörü.",
+    description:
+      "Gökbörü development log by IYI Studios: Demo 2.0 and Chapter 1 updates, Boons and synergies, Shrine of Kut, mechanic deep-dives and studio notes.",
     image: DEFAULT_IMAGE,
     lang: "en",
     alternates: pair("/devlog", "/tr/devlog"),
@@ -144,7 +161,8 @@ export const PAGE_META = {
   devlogTr: {
     path: "/tr/devlog",
     title: "Gökbörü Geliştirici Günlüğü | IYI Studios",
-    description: "Gökbörü geliştirme sürecinden güncellemeler, mekanik derinlikler ve stüdyo notları.",
+    description:
+      "IYI Studios Gökbörü geliştirici günlüğü: Demo 2.0 ve Bölüm 1 güncellemeleri, Kut ve sinerjiler, Kut Tapınağı, mekanik derinlikler ve stüdyo notları.",
     image: DEFAULT_IMAGE,
     lang: "tr",
     alternates: pair("/devlog", "/tr/devlog"),

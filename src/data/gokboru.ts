@@ -1,5 +1,6 @@
 // Official copy and system requirements for Gökbörü, synchronized with marketing-facts.json and the live Steam store page.
 import marketingFacts from "../../marketing-facts.json";
+import { STEAM_LANGUAGES } from "../config/gokboru";
 
 const { boons, synergies, permanentUpgrades, bosses } = marketingFacts.launch;
 const { storageGB } = marketingFacts.tech;
@@ -15,6 +16,74 @@ export const aiDisclosure = {
     lead: "Geliştiriciler, oyunlarında Yapay Zekâ Tarafından Üretilen İçeriği nasıl kullandıklarını şu şekilde açıklamaktadır:",
     body: "Geliştirme sürecinde görsel konsept sanatları, hikâye illüstrasyonları ve ön 3D varlık modellemelerinin oluşturulmasına yardımcı olmak amacıyla üretken yapay zekâ araçlarından yararlanılmıştır. Yapay zekâ destekli tüm varlıklar, oyunun özgün sanatsal vizyonuna uyum sağlayacak şekilde geliştirme ekibi tarafından manuel olarak incelenmiş, rötuşlanmış ve entegre edilmiştir. Oynanış sırasında gerçek zamanlı olarak hiçbir yapay zekâ içeriği üretilmemektedir.",
   },
+};
+
+const { date: releaseDate, dateTr: releaseDateTr } = marketingFacts.launch;
+const demoLive = Boolean(marketingFacts.demo.live);
+const languagesEn = STEAM_LANGUAGES.map((l) => l.en).join(", ");
+const languagesTr = STEAM_LANGUAGES.map((l) => l.tr).join(", ");
+
+/**
+ * Short answer-style FAQ. Rendered text and FAQPage JSON-LD must stay identical,
+ * so both read from here. Facts only: no ratings, wishlist or player numbers.
+ */
+export const faqItems: Record<"en" | "tr", { q: string; a: string }[]> = {
+  en: [
+    {
+      q: "What is Gökbörü?",
+      a: `Gökbörü is a 3D arcade action roguelite by IYI Studios, rooted in Turkic mythology. You leave safe ground, draw a line across the arena and close the loop to purge every demon caught inside, then shape each run with ${boons} divine Boons and ${synergies} Duo Synergies.`,
+    },
+    {
+      q: "Is there a Gökbörü demo?",
+      a: demoLive
+        ? "Yes. Free Demo 2.0 (Prologue + Chapter 1) is live on Steam. It features the bosses Erlik Han and Peri Kızı and 18 Boons."
+        : "A free demo is not live right now. Wishlist Gökbörü on Steam to be notified.",
+    },
+    {
+      q: "When is the full release of Gökbörü?",
+      a: `The full release is planned for ${releaseDate} on Steam. The price has not been announced yet.`,
+    },
+    {
+      q: "Which platforms and languages does Gökbörü support?",
+      a: `Gökbörü is for PC (Windows 10/11, 64-bit) on Steam. The Steam page is live in ${STEAM_LANGUAGES.length} languages: ${languagesEn}.`,
+    },
+    {
+      q: "Which mythology is Gökbörü based on?",
+      a: "Turkic mythology. You fight the underworld lord Erlik Han and his Körmös demons as Kızagan and Baybörü, guided by Bürküt, messenger of the sky god Ülgen, in the spirit of the Dede Korkut epics.",
+    },
+    {
+      q: "Does Gökbörü use AI-generated content?",
+      a: "Generative AI tools helped with concept art, narrative illustrations and preliminary 3D asset modeling during development. The team reviewed, retouched and integrated every asset, and no AI content is generated in real time during gameplay.",
+    },
+  ],
+  tr: [
+    {
+      q: "Gökbörü nedir?",
+      a: `Gökbörü, IYI Studios'un Türk mitolojisinden doğan 3D arcade aksiyon roguelite oyunudur. Güvenli bölgeden çıkıp arenada çizgi çeker, çizgiyi kapatarak içinde kalan her iblisi yok edersin; her koşuyu ${boons} ilahi Kut ve ${synergies} ikili sinerjiyle şekillendirirsin.`,
+    },
+    {
+      q: "Gökbörü'nün demosu var mı?",
+      a: demoLive
+        ? "Evet. Ücretsiz Demo 2.0 (Prolog + Bölüm 1) Steam'de yayında. Erlik Han ve Peri Kızı bossları ile 18 Kut içeriyor."
+        : "Şu an yayında ücretsiz demo yok. Haberdar olmak için Gökbörü'yü Steam'de istek listene ekle.",
+    },
+    {
+      q: "Gökbörü tam sürümü ne zaman çıkacak?",
+      a: `Tam sürüm Steam'de ${releaseDateTr} için planlanıyor. Fiyat henüz açıklanmadı.`,
+    },
+    {
+      q: "Gökbörü hangi platformları ve dilleri destekliyor?",
+      a: `Gökbörü, Steam üzerinden PC (Windows 10/11, 64-bit) için geliyor. Steam sayfası ${STEAM_LANGUAGES.length} dilde yayında: ${languagesTr}.`,
+    },
+    {
+      q: "Gökbörü hangi mitolojiye dayanıyor?",
+      a: "Türk mitolojisine. Dede Korkut destanlarının ruhunda, Kızagan ve Baybörü olarak Yeraltı Hükümdarı Erlik Han ve Körmös iblislerine karşı savaşırsın; Gök Tanrı Ülgen'in elçisi Bürküt sana rehberlik eder.",
+    },
+    {
+      q: "Gökbörü yapay zekâ ile üretilmiş içerik kullanıyor mu?",
+      a: "Geliştirme sürecinde konsept sanatı, hikâye illüstrasyonları ve ön 3D varlık modellemesi için üretken yapay zekâ araçlarından yararlanıldı. Tüm varlıklar ekip tarafından incelendi, rötuşlandı ve entegre edildi; oynanış sırasında gerçek zamanlı yapay zekâ içeriği üretilmiyor.",
+    },
+  ],
 };
 
 export const gokboruCopy = {
