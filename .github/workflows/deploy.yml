@@ -22,11 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying; for Vite we need to build first
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -45,8 +41,34 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload the Vite build output
           path: './dist'
+
+  # Separate job: deploy-pages lists the artifact right after it is finalized and sometimes
+  # sees 0 artifacts (listing lag). A new job starts later, and a failed deploy can be
+  # re-run on its own ("Re-run failed jobs") without uploading a second artifact.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait until the artifact is listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 12); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '[.artifacts[] | select(.name=="github-pages" and (.expired|not))] | length')
+            echo "attempt $i: github-pages artifacts listed = $n"
+            [ "$n" -ge 1 ] && exit 0
+            sleep 5
+          done
+          echo "::warning::artifact not listed after 60s; deploying anyway"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
