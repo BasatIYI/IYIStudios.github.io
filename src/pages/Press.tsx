@@ -59,7 +59,7 @@ export default function Press({ lang = "en" }: { lang?: "en" | "tr" }) {
     <div className="container mx-auto max-w-5xl px-4 py-16 space-y-16">
       <header className="flex flex-col justify-between gap-6 border-b border-gray-800 pb-10 md:flex-row md:items-end">
         <div className="space-y-3">
-          <span className="inline-block rounded-full bg-blue-900 px-3.5 py-1 text-xs font-bold tracking-widest text-blue-100 uppercase">
+          <span className="block text-sm font-semibold tracking-wide text-purple-300">
             {isTr ? "BASIN KİTİ & BİLGİ FÖYÜ" : "PRESS KIT & FACT SHEET"}
           </span>
           <h1 className="text-4xl font-black tracking-tight text-white md:text-5xl">Gökbörü</h1>

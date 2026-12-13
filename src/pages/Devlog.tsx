@@ -11,7 +11,7 @@ export default function Devlog({ lang = "en" }: { lang?: "en" | "tr" }) {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-16 space-y-12">
       <header className="space-y-3 border-b border-gray-800 pb-8">
-        <span className="inline-block rounded-full bg-purple-900 px-3.5 py-1 text-xs font-bold tracking-widest text-purple-100 uppercase">
+        <span className="block text-sm font-semibold tracking-wide text-purple-300">
           {isTr ? "GELİŞTİRİCİ GÜNLÜĞÜ" : "DEVLOG"}
         </span>
         <h1 className="text-4xl font-black tracking-tight text-white md:text-5xl">
@@ -75,9 +75,6 @@ export default function Devlog({ lang = "en" }: { lang?: "en" | "tr" }) {
           <h2 className="text-lg font-bold text-white">
             {isTr ? "Gökbörü'yü Steam'de Takip Et" : "Follow Gökbörü on Steam"}
           </h2>
-          <p className="text-sm text-gray-400">
-            {isTr ? "Ücretsiz demo çok yakında." : "Free demo coming soon."}
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <WishlistButton
@@ -86,7 +83,7 @@ export default function Devlog({ lang = "en" }: { lang?: "en" | "tr" }) {
           />
           <Link
             to={isTr ? "/tr/gokboru" : "/gokboru"}
-            className="rounded-full border border-gray-700 px-5 py-3 text-sm font-bold text-gray-200 hover:border-gray-500 hover:text-white"
+            className="btn-secondary"
           >
             {isTr ? "Oyun Sayfası" : "Game Page"}
           </Link>

@@ -9,11 +9,9 @@ import { responsive } from "../images";
 
 function ProductCard({
   product,
-  hoverClass = "motion-safe:hover:animate-wave-glow",
   isTr = false,
 }: {
   product: Product;
-  hoverClass?: string;
   isTr?: boolean;
 }) {
   const [index, setIndex] = useState(0);
@@ -33,7 +31,7 @@ function ProductCard({
 
   return (
     <div
-      className={`group bg-gray-900 rounded-xl overflow-hidden hover:bg-gray-800 ${hoverClass} transition duration-300 flex flex-row aspect-square border border-gray-800 shadow-xl relative`}
+      className={`group bg-gray-900 rounded-xl overflow-hidden hover:border-gray-600 hover:bg-gray-800 transition duration-300 flex flex-row aspect-square border border-gray-800 shadow-xl relative`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -135,17 +133,8 @@ function ProductCard({
   );
 }
 
-function SectionTitle({ label, accent, bar }: { label: string; accent: string; bar: string }) {
-  return (
-    <div className="flex flex-col items-center mb-12">
-      <h2 className="text-3xl md:text-4xl font-black italic tracking-tighter text-white uppercase group flex items-center gap-4">
-        <span className={`w-12 h-[2px] bg-gradient-to-r from-transparent ${accent}`} />
-        {label}
-        <span className={`w-12 h-[2px] bg-gradient-to-l from-transparent ${accent}`} />
-      </h2>
-      <div className={`h-1 w-24 bg-gradient-to-r rounded-full mt-2 ${bar}`} />
-    </div>
-  );
+function SectionTitle({ label }: { label: string }) {
+  return <h2 className="mb-6 text-2xl font-bold tracking-tight text-white md:text-3xl">{label}</h2>;
 }
 
 function GokboruFeature({ isTr = false }: { isTr?: boolean }) {
@@ -153,7 +142,7 @@ function GokboruFeature({ isTr = false }: { isTr?: boolean }) {
   const gokboruPath = isTr ? "/tr/gokboru" : "/gokboru";
 
   return (
-    <article className="group mx-auto flex max-w-7xl flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl transition duration-300 motion-safe:hover:animate-wave-glow-purple md:flex-row">
+    <article className="group mx-auto flex max-w-7xl flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl transition duration-300 hover:border-gray-600 md:flex-row">
       <Link to={gokboruPath} className="block md:w-3/5" tabIndex={-1} aria-hidden="true">
         <img
           {...responsive(GOKBORU_MEDIA.capsule, "(min-width: 768px) 60vw, 100vw")}
@@ -167,9 +156,6 @@ function GokboruFeature({ isTr = false }: { isTr?: boolean }) {
         <div className="flex gap-2">
           <span className="rounded-full bg-purple-600/80 px-2 py-0.5 text-[10px] font-black tracking-widest text-purple-100 uppercase">
             PC
-          </span>
-          <span className="rounded-full bg-blue-600/80 px-2 py-0.5 text-[10px] font-black tracking-widest text-blue-100 uppercase">
-            {isTr ? "İstek Listesine Ekle" : "Wishlist now"}
           </span>
         </div>
         <h2 className="text-3xl font-black tracking-tighter text-white uppercase md:text-4xl">
@@ -204,18 +190,13 @@ export default function GamesApps({ products, lang = "en" }: { products: Product
 
   return (
     <div className="container mx-auto px-4 py-16">
-      <h1 className="text-4xl md:text-5xl font-bold mb-10 text-center tracking-tight">
-        {isTr ? "Oyunlarımız & " : "Our "}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">
-          {isTr ? "Uygulamalarımız" : "Games & Apps"}
-        </span>
+      <h1 className="mb-12 text-center text-4xl font-bold tracking-tight md:text-5xl">
+        {isTr ? "Oyunlarımız & Uygulamalarımız" : "Our Games & Apps"}
       </h1>
 
       <div className="mb-20">
         <SectionTitle
           label="PC"
-          accent="to-purple-500"
-          bar="from-purple-600 to-blue-600 shadow-[0_0_15px_rgba(147,51,234,0.5)]"
         />
         <GokboruFeature isTr={isTr} />
       </div>
@@ -223,8 +204,6 @@ export default function GamesApps({ products, lang = "en" }: { products: Product
       <div className="mb-20">
         <SectionTitle
           label={isTr ? "OYUNLAR" : "GAMES"}
-          accent="to-blue-500"
-          bar="from-blue-600 to-purple-600 shadow-[0_0_15px_rgba(37,99,235,0.5)]"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 justify-items-center justify-center max-w-7xl mx-auto">
           {games.map((p) => (
@@ -238,13 +217,11 @@ export default function GamesApps({ products, lang = "en" }: { products: Product
       <div className="mb-10 content-left">
         <SectionTitle
           label={isTr ? "UYGULAMALAR" : "APPS"}
-          accent="to-green-500"
-          bar="from-emerald-600 to-green-600 shadow-[0_0_15px_rgba(16,185,129,0.5)]"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 justify-items-center justify-center max-w-7xl mx-auto">
           {apps.map((p) => (
             <div key={p.id} className="w-full max-w-[500px]">
-              <ProductCard product={p} hoverClass="motion-safe:hover:animate-wave-glow-green" isTr={isTr} />
+              <ProductCard product={p} isTr={isTr} />
             </div>
           ))}
         </div>

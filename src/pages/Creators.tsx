@@ -63,7 +63,7 @@ export default function Creators({ lang = "en" }: { lang?: "en" | "tr" }) {
   return (
     <div className="container mx-auto max-w-5xl px-4 py-16 space-y-16">
       <header className="space-y-4">
-        <span className="inline-block rounded-full bg-purple-900 px-3.5 py-1 text-xs font-bold tracking-widest text-purple-100 uppercase">
+        <span className="block text-sm font-semibold tracking-wide text-purple-300">
           {isTr ? "İÇERİK ÜRETİCİLERİ & YAYINCILAR" : "CREATORS & STREAMERS"}
         </span>
         <h1 className="text-4xl font-black tracking-tight text-white md:text-5xl">

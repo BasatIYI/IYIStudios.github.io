@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { demoLink, GOKBORU, GOKBORU_MEDIA, IS_DEMO_LIVE, steamStoreUrl } from "../config/gokboru";
+import { demoLink, GOKBORU, GOKBORU_MEDIA, IS_DEMO_LIVE, steamStoreUrl, steamWidgetUrl } from "../config/gokboru";
 import { gokboruCopy, gokboruCopyTr } from "../data/gokboru";
-import { socialLinks } from "../data/social";
 import { PAGE_META, SITE_URL, absoluteUrl, usePageMeta } from "../seo";
 import WishlistButton from "../components/WishlistButton";
 import LoopVideo from "../components/LoopVideo";
@@ -14,8 +13,8 @@ import { responsive } from "../images";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="container mx-auto max-w-6xl px-4 py-16">
-      <h2 id={`${id}-title`} className="mb-8 text-3xl font-bold tracking-tight text-white md:text-4xl">
+    <section id={id} aria-labelledby={`${id}-title`} className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <h2 id={`${id}-title`} className="mb-6 text-2xl font-bold tracking-tight text-white md:mb-8 md:text-3xl">
         {title}
       </h2>
       {children}
@@ -24,16 +23,19 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 function OptionalLink({ href, label, pending }: { href: string | null; label: string; pending: string }) {
-  const base = "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold tracking-wide transition-colors";
   if (!href) {
-    return <span className={`${base} border border-gray-700 text-gray-400 cursor-not-allowed`}>{pending}</span>;
+    return (
+      <span className="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-full border border-gray-700 px-6 py-3 text-sm font-bold text-gray-400">
+        {pending}
+      </span>
+    );
   }
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${base} border border-blue-500/40 bg-blue-600/20 text-white hover:bg-blue-600`}
+      className="btn-secondary"
     >
       {label}
     </a>
@@ -93,9 +95,6 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-iyiblack via-iyiblack/40 to-transparent" />
         <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pb-14 pt-36 text-center md:pb-16 md:pt-48">
-          <span className="mb-6 inline-block rounded-full bg-purple-900 px-3.5 py-1 text-xs font-bold tracking-widest text-purple-100 uppercase">
-            {isTr ? "İSTEK LİSTESİNE EKLE" : "WISHLIST NOW"}
-          </span>
           <h1 className="mb-6 w-full">
             <span className="sr-only">Gökbörü</span>
             <img
@@ -124,7 +123,7 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
               </a>
             )}
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-gray-300 font-medium">
+          <div className="mt-4 text-sm font-medium text-gray-300">
             <span>
               {IS_DEMO_LIVE
                 ? isTr
@@ -134,13 +133,6 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
                   ? `Ücretsiz demo: çok yakında · ${GOKBORU.releaseWindowTr}`
                   : `Free demo: coming soon · ${GOKBORU.releaseWindow}`}
             </span>
-            <span aria-hidden="true" className="text-gray-600">•</span>
-            <a
-              href="#trailer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
-            >
-              {isTr ? "Fragmanı İzle" : "Watch Trailer"}
-            </a>
           </div>
         </div>
       </section>
@@ -205,34 +197,44 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
         </div>
       </Section>
 
-      {GOKBORU.bossRevealYoutubeId && (
-        <Section id="boss-reveal" title={isTr ? "Boss Tanıtımı" : "Boss Reveal"}>
-          <p className="mb-6 max-w-3xl text-lg text-gray-300 leading-relaxed">
-            {isTr
-              ? "Her diyar Türk mitolojisinden efsanevi bir figürle yüzleşmeyle son bulur: Tepegöz, Alkarısı, Karabasan, Abra & Yutpa, Kara Şaman, Temir Han ve Erlik Han."
-              : "Every realm culminates in a showdown against a legendary figure from Turkic mythology—Tepegöz, Alkarısı, Karabasan, Abra & Yutpa, Kara Şaman, Temir Han and Erlik Han."}
-          </p>
-          <TrailerFacade
-            videoId={GOKBORU.bossRevealYoutubeId}
-            posterSrc={GOKBORU_MEDIA.bossRevealPoster}
-            title={isTr ? "Gökbörü — Boss Tanıtımı" : "Gökbörü — Boss Reveal"}
-          />
-        </Section>
-      )}
+      {(GOKBORU.bossRevealYoutubeId || GOKBORU.visualUpdateYoutubeId) && (
+        <div className="container mx-auto grid max-w-6xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-2 lg:gap-8">
+          {GOKBORU.bossRevealYoutubeId && (
+            <section id="boss-reveal" aria-labelledby="boss-reveal-title">
+              <h2 id="boss-reveal-title" className="mb-4 text-2xl font-bold tracking-tight text-white md:text-3xl">
+                {isTr ? "Boss Tanıtımı" : "Boss Reveal"}
+              </h2>
+              <p className="mb-6 leading-relaxed text-gray-300">
+                {isTr
+                  ? "Her diyar Türk mitolojisinden efsanevi bir figürle yüzleşmeyle son bulur: Tepegöz, Alkarısı, Karabasan, Abra & Yutpa, Kara Şaman, Temir Han ve Erlik Han."
+                  : "Every realm culminates in a showdown against a legendary figure from Turkic mythology—Tepegöz, Alkarısı, Karabasan, Abra & Yutpa, Kara Şaman, Temir Han and Erlik Han."}
+              </p>
+              <TrailerFacade
+                videoId={GOKBORU.bossRevealYoutubeId}
+                posterSrc={GOKBORU_MEDIA.bossRevealPoster}
+                title={isTr ? "Gökbörü — Boss Tanıtımı" : "Gökbörü — Boss Reveal"}
+              />
+            </section>
+          )}
 
-      {GOKBORU.visualUpdateYoutubeId && (
-        <Section id="visual-update" title={isTr ? "Görsel Güncelleme & Oynanabilir Kut'lar" : "Visual Update & Playable Boons"}>
-          <p className="mb-6 max-w-3xl text-lg text-gray-300 leading-relaxed">
-            {isTr
-              ? "Yenilenen görsel atmosferi, ilahi Kut sistemini, Deflect ve Dash mekaniklerini ve taktiksel arena güçlendirmelerini izleyin."
-              : "See the overhauled visual atmosphere, divine Boons (Kut System), Deflect and Dash mechanics, and tactical arena power-ups in action."}
-          </p>
-          <TrailerFacade
-            videoId={GOKBORU.visualUpdateYoutubeId}
-            posterSrc={GOKBORU_MEDIA.visualUpdatePoster}
-            title={isTr ? "Gökbörü — Görsel Güncelleme Fragmanı" : "Gökbörü — Visual Update Trailer"}
-          />
-        </Section>
+          {GOKBORU.visualUpdateYoutubeId && (
+            <section id="visual-update" aria-labelledby="visual-update-title">
+              <h2 id="visual-update-title" className="mb-4 text-2xl font-bold tracking-tight text-white md:text-3xl">
+                {isTr ? "Görsel Güncelleme & Oynanabilir Kut'lar" : "Visual Update & Playable Boons"}
+              </h2>
+              <p className="mb-6 leading-relaxed text-gray-300">
+                {isTr
+                  ? "Yenilenen görsel atmosferi, ilahi Kut sistemini, Deflect ve Dash mekaniklerini ve taktiksel arena güçlendirmelerini izleyin."
+                  : "See the overhauled visual atmosphere, divine Boons (Kut System), Deflect and Dash mechanics, and tactical arena power-ups in action."}
+              </p>
+              <TrailerFacade
+                videoId={GOKBORU.visualUpdateYoutubeId}
+                posterSrc={GOKBORU_MEDIA.visualUpdatePoster}
+                title={isTr ? "Gökbörü — Görsel Güncelleme Fragmanı" : "Gökbörü — Visual Update Trailer"}
+              />
+            </section>
+          )}
+        </div>
       )}
 
       <Section id="screenshots" title={isTr ? "Ekran Görüntüleri" : "Screenshots"}>
@@ -253,10 +255,12 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
       >
         <div className="max-w-2xl space-y-6">
           <SteamWidget />
-          <WishlistButton
-            campaign={isTr ? "gokboru_page_tr" : "gokboru_page"}
-            label={isTr ? "Steam'de İstek Listesine Ekle" : "Wishlist on Steam"}
-          />
+          {!steamWidgetUrl() && (
+            <WishlistButton
+              campaign={isTr ? "gokboru_page_tr" : "gokboru_page"}
+              label={isTr ? "Steam'de İstek Listesine Ekle" : "Wishlist on Steam"}
+            />
+          )}
         </div>
       </Section>
 
@@ -294,61 +298,47 @@ export default function Gokboru({ lang = "en" }: { lang?: "en" | "tr" }) {
         </div>
       </Section>
 
-      <Section id="community" title={isTr ? "Topluluk & Kapalı Playtest" : "Community & Closed Playtest"}>
-        <p className="mb-6 max-w-2xl text-gray-300 leading-relaxed">
-          {isTr
-            ? "Geliştirme sürecini takip edin, teorilerinizi paylaşın ve Discord üzerinden davet usulü yürütülen kapalı playtest'lere katılın."
-            : "Follow development, share your theories and join our invite-only closed playtests on Discord."}
-        </p>
-        <div className="flex flex-wrap items-center gap-4">
+      <div className="container mx-auto grid max-w-6xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-2 lg:gap-8">
+        <section id="community" aria-labelledby="community-title">
+          <h2 id="community-title" className="mb-4 text-2xl font-bold tracking-tight text-white md:text-3xl">
+            {isTr ? "Topluluk & Kapalı Playtest" : "Community & Closed Playtest"}
+          </h2>
+          <p className="mb-6 max-w-xl leading-relaxed text-gray-300">
+            {isTr
+              ? "Geliştirme sürecini takip edin, teorilerinizi paylaşın ve Discord üzerinden davet usulü yürütülen kapalı playtest'lere katılın."
+              : "Follow development, share your theories and join our invite-only closed playtests on Discord."}
+          </p>
           <OptionalLink
             href={GOKBORU.discordUrl}
             label={isTr ? "Kapalı Playtest'e Katıl (Discord)" : "Join Closed Playtest (Discord)"}
             pending={isTr ? "Discord — yakında" : "Discord — coming soon"}
           />
-          {socialLinks
-            .filter(({ name }) => name !== "Discord")
-            .map(({ name, href, Icon }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`IYI Studios on ${name}`}
-                className="rounded-full border border-gray-700 p-3 text-gray-300 transition-colors hover:border-gray-500 hover:text-white"
-              >
-                <Icon className="h-5 w-5" />
-              </a>
-            ))}
-        </div>
-      </Section>
+        </section>
 
-      <Section id="press" title={isTr ? "Basın & İçerik Üreticileri" : "Press & Creators"}>
-        <p className="mb-6 max-w-2xl text-gray-300 leading-relaxed">
-          {isTr
-            ? "Basın mensupları ve yayıncılar için logolar, ana görseller, ekran görüntüleri, bilgi föyü ve inceleme anahtarı talebi."
-            : "Logos, key art, screenshots, fact sheet, and review key requests for press and content creators."}
-        </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <Link
-            to={isTr ? "/tr/press" : "/press"}
-            className="inline-flex items-center gap-2 rounded-full border border-blue-500/40 bg-blue-600/20 px-6 py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-blue-600"
-          >
-            {isTr ? "Basın Kiti Sayfası" : "Open Press Kit"}
-          </Link>
-          <Link
-            to={isTr ? "/tr/creators" : "/creators"}
-            className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-600/20 px-6 py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-purple-600"
-          >
-            {isTr ? "İçerik Üreticisi Paketi" : "Creators Kit"}
-          </Link>
-          <OptionalLink
-            href={GOKBORU.pressKitUrl}
-            label={isTr ? "ZIP İndir" : "Download ZIP"}
-            pending={isTr ? "Basın kiti — yakında" : "Press kit — coming soon"}
-          />
-        </div>
-      </Section>
+        <section id="press" aria-labelledby="press-title">
+          <h2 id="press-title" className="mb-4 text-2xl font-bold tracking-tight text-white md:text-3xl">
+            {isTr ? "Basın & İçerik Üreticileri" : "Press & Creators"}
+          </h2>
+          <p className="mb-6 max-w-xl leading-relaxed text-gray-300">
+            {isTr
+              ? "Basın mensupları ve yayıncılar için logolar, ana görseller, ekran görüntüleri, bilgi föyü ve inceleme anahtarı talebi."
+              : "Logos, key art, screenshots, fact sheet, and review key requests for press and content creators."}
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link to={isTr ? "/tr/press" : "/press"} className="btn-secondary">
+              {isTr ? "Basın Kiti Sayfası" : "Open Press Kit"}
+            </Link>
+            <Link to={isTr ? "/tr/creators" : "/creators"} className="btn-secondary">
+              {isTr ? "İçerik Üreticisi Paketi" : "Creators Kit"}
+            </Link>
+            <OptionalLink
+              href={GOKBORU.pressKitUrl}
+              label={isTr ? "ZIP İndir" : "Download ZIP"}
+              pending={isTr ? "Basın kiti — yakında" : "Press kit — coming soon"}
+            />
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

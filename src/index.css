@@ -55,6 +55,14 @@
   .tap-target {
     @apply inline-flex min-h-[44px] items-center;
   }
+
+  /* One button language: a filled primary, an outlined secondary. */
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:from-blue-500 hover:to-purple-500;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white/40 hover:bg-white/15;
+  }
 }
 
 /* Set by the inline script in index.html for visitors who dismissed the bar. */

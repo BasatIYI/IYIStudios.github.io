@@ -6,10 +6,14 @@ import { ANNOUNCEMENT_CONFIG, ANNOUNCEMENT_MODE, demoLink, IS_DEMO_LIVE, steamLi
 // before first paint for visitors who already dismissed it.
 export const ANNOUNCEMENT_KEY = "iyi:announcement:gokboru-wishlist";
 
+// These pages already lead with the same wishlist / demo call to action, so the bar would only repeat it.
+const PAGES_WITH_OWN_CTA = new Set(["/", "/gokboru", "/links", "/creators"]);
+
 export default function AnnouncementBar() {
   const [open, setOpen] = useState(true);
   const location = useLocation();
-  if (!open) return null;
+  const barePath = location.pathname.replace(/^\/tr(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+  if (!open || PAGES_WITH_OWN_CTA.has(barePath)) return null;
 
   const dismiss = () => {
     setOpen(false);

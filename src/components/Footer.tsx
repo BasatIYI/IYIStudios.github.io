@@ -37,6 +37,9 @@ export default function Footer() {
           <Link to={`${prefix}/links`} className="tap-target px-3 hover:text-white transition-colors">
             {isTr ? "Bağlantılar" : "Links"}
           </Link>
+          <a href="/privacy-policies/" className="tap-target px-3 hover:text-white transition-colors">
+            {isTr ? "Gizlilik Politikaları" : "Privacy Policies"}
+          </a>
         </nav>
         <p className="text-gray-400 text-sm">
           © {new Date().getFullYear()} IYI Studios. {isTr ? "Tüm hakları saklıdır." : "All rights reserved."} <br />
@@ -44,11 +47,6 @@ export default function Footer() {
             {isTr ? "Ruh ve atmosfere sahip bağımsız oyunlar." : "Indie games with soul and atmosphere."}
           </span>
         </p>
-        <div className="mt-2 text-xs text-gray-400">
-          <a href="/privacy-policies/" className="tap-target px-3 underline decoration-gray-600 underline-offset-4 hover:text-white">
-            {isTr ? "Gizlilik Politikaları" : "Privacy Policies"}
-          </a>
-        </div>
       </div>
     </footer>
   );
