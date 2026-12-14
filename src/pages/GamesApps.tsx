@@ -9,9 +9,11 @@ import { responsive } from "../images";
 
 function ProductCard({
   product,
+  hoverClass = "hover:animate-wave-glow",
   isTr = false,
 }: {
   product: Product;
+  hoverClass?: string;
   isTr?: boolean;
 }) {
   const [index, setIndex] = useState(0);
@@ -31,7 +33,7 @@ function ProductCard({
 
   return (
     <div
-      className={`group bg-gray-900 rounded-xl overflow-hidden hover:border-gray-600 hover:bg-gray-800 transition duration-300 flex flex-row aspect-square border border-gray-800 shadow-xl relative`}
+      className={`group bg-gray-900 rounded-xl overflow-hidden hover:bg-gray-800 ${hoverClass} transition duration-300 flex flex-row aspect-square border border-gray-800 shadow-xl relative`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -133,8 +135,17 @@ function ProductCard({
   );
 }
 
-function SectionTitle({ label }: { label: string }) {
-  return <h2 className="mb-6 text-2xl font-bold tracking-tight text-white md:text-3xl">{label}</h2>;
+function SectionTitle({ label, accent, bar }: { label: string; accent: string; bar: string }) {
+  return (
+    <div className="mb-12 flex flex-col items-center">
+      <h2 className="group flex items-center gap-4 text-3xl font-black italic tracking-tighter text-white uppercase md:text-4xl">
+        <span className={`h-[2px] w-12 bg-gradient-to-r from-transparent ${accent}`} aria-hidden="true" />
+        {label}
+        <span className={`h-[2px] w-12 bg-gradient-to-l from-transparent ${accent}`} aria-hidden="true" />
+      </h2>
+      <div className={`mt-2 h-1 w-24 rounded-full bg-gradient-to-r ${bar}`} aria-hidden="true" />
+    </div>
+  );
 }
 
 function GokboruFeature({ isTr = false }: { isTr?: boolean }) {
@@ -142,7 +153,7 @@ function GokboruFeature({ isTr = false }: { isTr?: boolean }) {
   const gokboruPath = isTr ? "/tr/gokboru" : "/gokboru";
 
   return (
-    <article className="group mx-auto flex max-w-7xl flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl transition duration-300 hover:border-gray-600 md:flex-row">
+    <article className="group mx-auto flex max-w-7xl flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl transition duration-300 hover:animate-wave-glow-purple md:flex-row">
       <Link to={gokboruPath} className="block md:w-3/5" tabIndex={-1} aria-hidden="true">
         <img
           {...responsive(GOKBORU_MEDIA.capsule, "(min-width: 768px) 60vw, 100vw")}
@@ -197,6 +208,8 @@ export default function GamesApps({ products, lang = "en" }: { products: Product
       <div className="mb-20">
         <SectionTitle
           label="PC"
+          accent="to-purple-500"
+          bar="from-purple-600 to-blue-600 shadow-[0_0_15px_rgba(147,51,234,0.5)]"
         />
         <GokboruFeature isTr={isTr} />
       </div>
@@ -204,6 +217,8 @@ export default function GamesApps({ products, lang = "en" }: { products: Product
       <div className="mb-20">
         <SectionTitle
           label={isTr ? "OYUNLAR" : "GAMES"}
+          accent="to-blue-500"
+          bar="from-blue-600 to-purple-600 shadow-[0_0_15px_rgba(37,99,235,0.5)]"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 justify-items-center justify-center max-w-7xl mx-auto">
           {games.map((p) => (
@@ -217,11 +232,13 @@ export default function GamesApps({ products, lang = "en" }: { products: Product
       <div className="mb-10 content-left">
         <SectionTitle
           label={isTr ? "UYGULAMALAR" : "APPS"}
+          accent="to-green-500"
+          bar="from-emerald-600 to-green-600 shadow-[0_0_15px_rgba(16,185,129,0.5)]"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 justify-items-center justify-center max-w-7xl mx-auto">
           {apps.map((p) => (
             <div key={p.id} className="w-full max-w-[500px]">
-              <ProductCard product={p} isTr={isTr} />
+              <ProductCard product={p} hoverClass="hover:animate-wave-glow-green" isTr={isTr} />
             </div>
           ))}
         </div>

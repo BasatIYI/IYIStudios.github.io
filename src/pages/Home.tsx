@@ -130,13 +130,18 @@ export default function Home({ lang = "en" }: { lang?: "en" | "tr" }) {
         <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-36 text-center md:pb-16 md:pt-52">
           <h1 className="mb-5 w-full">
             <span className="sr-only">Gökbörü</span>
-            <img
-              {...responsive(GOKBORU_MEDIA.logo, "(min-width: 768px) 576px, 85vw")}
-              alt="Gökbörü"
-              width={1280}
-              height={487}
-              className="mx-auto h-auto w-full max-w-md md:max-w-xl drop-shadow-[0_10px_25px_rgba(0,0,0,0.85)]"
-            />
+            <Link
+              to={isTr ? "/tr/gokboru" : "/gokboru"}
+              className="group mx-auto block w-full max-w-md rounded-lg md:max-w-xl"
+            >
+              <img
+                {...responsive(GOKBORU_MEDIA.logo, "(min-width: 768px) 576px, 85vw")}
+                alt="Gökbörü"
+                width={1280}
+                height={487}
+                className="h-auto w-full drop-shadow-[0_10px_25px_rgba(0,0,0,0.85)] transition duration-300 group-hover:brightness-125 group-focus-visible:brightness-125 motion-safe:group-hover:scale-[1.02]"
+              />
+            </Link>
           </h1>
           <p className="mb-8 max-w-2xl text-lg text-gray-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-2xl leading-relaxed">
             {copy.tagline}

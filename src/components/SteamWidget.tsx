@@ -24,6 +24,7 @@ export default function SteamWidget() {
         height={190}
         loading="lazy"
         className="w-full max-w-full rounded-lg border-0 block"
+        style={{ colorScheme: "light" }}
       />
     </div>
   );

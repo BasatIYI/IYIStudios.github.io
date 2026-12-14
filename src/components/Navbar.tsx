@@ -15,13 +15,11 @@ export default function Navbar() {
 
   const links = isTr
     ? [
-        { to: "/tr/gokboru", label: "Gökbörü" },
         { to: "/tr/games", label: "Oyunlar" },
         { to: "/tr#about", label: "Hakkımızda" },
         { to: "/tr#contact", label: "Basın / İletişim" },
       ]
     : [
-        { to: "/gokboru", label: "Gökbörü" },
         { to: "/games", label: "Games" },
         { to: "/#about", label: "About" },
         { to: "/#contact", label: "Press / Contact" },
