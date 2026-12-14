@@ -1,10 +1,13 @@
 # IYI Studios Website — State
 
 ## Şu an
-Active. Clean worktree, `main...origin/main`. Pushed; GitHub Pages deploys on push to `main`.
+Active. Clean worktree, `main...origin/main`. Pushed (`669702c`); GitHub Pages deploys on push to `main`.
 
 ## Son yapılan
-Design refresh, SEO/structured data, `llms.txt`, robots, sitemap (hreflang) and a post-build `check-dist` pushed (`510a5d4`, `d95a158`, `55eaca5`). Deployed via manual run and verified live. Deploys of `f2c5d28` and `55eaca5` failed once at the Pages deploy step ("No artifacts found"); a fresh `workflow_dispatch` run passed. Watch `dist` size (197 MB).
+- Design refresh, SEO/structured data, `llms.txt`, robots, sitemap (hreflang), `check-dist` (`510a5d4`, `d95a158`, `55eaca5`).
+- Redundant UI removed, CTAs unified (`3c4d93c`).
+- Games titles centered again, card glow restored, demo bar prefixed "Gökbörü", Steam widget white strip fixed (`color-scheme: light` on iframe), navbar Gökbörü link removed, hero logo links to game page (`669702c`).
+- Deploy workflow split into `build` + `deploy` jobs with artifact wait step (`28985e4`). Three push deploys in a row passed on first attempt.
 
 ## Sıradaki 3 adım
 1. Close open placeholders listed in `PLACEHOLDERS.md`.
@@ -14,7 +17,9 @@ Design refresh, SEO/structured data, `llms.txt`, robots, sitemap (hreflang) and 
 ## Açık sorunlar
 - Placeholders remain (store row, some media).
 - Cloudflare/DNS config pending.
-- Recurring Pages deploy artifact error; re-run with `workflow_dispatch`, not `rerun --failed`.
+- `dist` is 197 MB: duplicate `hero-loop.mp4` (30.3 MB) and ~93 unreferenced files (~70 MB); needs approval before any removal.
+- Design follow-ups: navbar "GAMES" always looks active; Games cards show store badges and "PLAY NOW"; mobile 375 px and `/tr/` hero status line not checked live.
+- If a deploy fails with "No artifacts", use `workflow_dispatch`, not `rerun --failed`. Watch one more push deploy.
 - `dist/404.html` warns about unresolved `/tr/404`.
 
 ## Kararlar
@@ -23,4 +28,4 @@ Design refresh, SEO/structured data, `llms.txt`, robots, sitemap (hreflang) and 
 - Work is split into Manager + forked domain sessions (design, backend, content/SEO); other agents (Antigravity, OpenCode) may edit the same files, so re-read before editing.
 
 ## Son güncelleme
-2026-12-12 · Claude Code · Sonnet 5.5
+2026-12-14 · Claude Code · Sonnet 5.5
